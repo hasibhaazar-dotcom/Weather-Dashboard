@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: #12192f;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    width: 220px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #4c8cff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+.current-weather {
+    background: linear-gradient(135deg, #243b55, #141e30);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.weather-icon {
+    font-size: 60px;
+}
+
+.weather-details {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 12px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.chart-box,
+.forecast-box {
+    background: #141b33;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+canvas {
+    width: 100%;
+    height: 300px;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.forecast-card {
+    background: rgba(255,255,255,0.06);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.forecast-card:hover {
+    transform: scale(1.05);
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid gray;
+    border-top: 5px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 30px auto;
+    display: none;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.day {
+    background: linear-gradient(135deg, #243b55, #141e30);
+}
+
+.night {
+    background: linear-gradient(135deg, #000428, #004e92);
+}
+
+@media(max-width: 900px) {
+    .forecast-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: 1fr;
+    }
+}
